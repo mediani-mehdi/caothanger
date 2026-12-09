@@ -1,26 +1,119 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-dark: #0c0a09;
+  --bg-card: #151210;
+  --bg-card-hover: #1c1815;
+  --terracotta: #c26d47;
+  --terracotta-glow: rgba(194, 109, 71, 0.25);
+  --sand: #d99b50;
+  --sage: #3a5343;
+  --emerald: #16281e;
+  --gold: #e5a93c;
+  --cream: #faf7f2;
+  --cream-muted: rgba(250, 247, 242, 0.7);
+  --glass-bg: rgba(21, 18, 16, 0.65);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  
+  --font-serif: var(--font-playfair), Georgia, serif;
+  --font-sans: var(--font-jakarta), sans-serif;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg-dark: var(--bg-dark);
+  --color-bg-card: var(--bg-card);
+  --color-terracotta: var(--terracotta);
+  --color-sand: var(--sand);
+  --color-sage: var(--sage);
+  --color-emerald: var(--emerald);
+  --color-gold: var(--gold);
+  --color-cream: var(--cream);
+  --font-serif: var(--font-serif);
+  --font-sans: var(--font-sans);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: auto;
+  background-color: var(--bg-dark);
+  color: var(--cream);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-dark);
+  color: var(--cream);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
 }
+
+/* Custom Glassmorphism Utilities */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+}
+
+.glass-card {
+  background: rgba(26, 22, 19, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.text-gold-gradient {
+  background: linear-gradient(135deg, #faf7f2 0%, #e5a93c 60%, #c26d47 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-sand-gradient {
+  background: linear-gradient(135deg, #faf7f2 20%, #d99b50 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.bg-radial-glow {
+  background: radial-gradient(circle at 50% 30%, rgba(194, 109, 71, 0.15) 0%, rgba(12, 10, 9, 0) 70%);
+}
+
+.bg-amber-glow {
+  background: radial-gradient(circle at 50% 50%, rgba(229, 169, 60, 0.12) 0%, rgba(12, 10, 9, 0) 65%);
+}
+
+/* Custom Lenis Smooth Scroll Rules */
+html.lenis, html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0c0a09;
+}
+::-webkit-scrollbar-thumb {
+  background: #2a2420;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #c26d47;
+}
+
